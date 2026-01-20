@@ -1,79 +1,29 @@
 #include <iostream>
 
-enum class month
-{
-    January = 1,
-    February,
-    March,
-    April,
-    May,
-    June,
-    July,
-    August,
-    September,
-    October,
-    November,
-    December
+struct account {
+    int Number;
+    std::string Name;
+    long double Balance;
 };
 
- int main () {
-    int a = 0;
-    do {
-        std::cout << "Введите номер месяца:";
-        std::cin >> a;
+void BalanceChanging (account& person) {
+    std::cout << "Введите новый баланс: ";
+    std::cin >> person.Balance;
+}
 
-        if (a == 0) {
-            std::cout << "До свидания!\n";
-            break;
-        }
+void print (account&person) {
+    std::cout << "Ваш счет: " << person.Number << ", " << person.Name << ", " << person.Balance << "\n";
+}
 
-        if (a < 1 || a > 12) {
-            std::cout << "Нет такого месяца!\n";
-            continue;
-        }
+int main () {
 
-        month m = static_cast <month>(a);
-        switch (m) {
-            case month::January:
-            std::cout << "Январь\n";
-            break;
-            case month::February:
-            std::cout << "Февраль\n";
-            break;
-            case month::March:
-            std::cout << "Март\n";
-            break;
-            case month::April:
-            std::cout << "Апрель\n";
-            break;
-            case month::May:
-            std::cout << "Май\n";
-            break;
-            case month::June:
-            std::cout << "Июнь\n";
-            break;
-            case month::July:
-            std::cout << "Июль\n";
-            break;
-            case month::August:
-            std::cout << "Август\n";
-            break;
-            case month::September:
-            std::cout << "Сентябрь\n";
-            break;
-            case month::October:
-            std::cout << "Октябрь\n";
-            break;
-            case month::November:
-            std::cout << "Ноябрь\n";
-            break;
-            case month::December:
-            std::cout << "Декабрь\n";
-            break;
-        }
-    }
-    while (a != 0);
+    account person;
+    std::cout << "Введите номер счета: "; std::cin >> person.Number;
+    std::cout << "Введите имя: "; std::cin >> person.Name;
+    std::cout << "Введите баланс: "; std::cin >> person.Balance;
+    
+    BalanceChanging (person);
+    print (person);
+
     return 0;
- }
-
-
+}
